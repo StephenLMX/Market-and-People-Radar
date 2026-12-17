@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market and People Radar — China & ROA · Issue 01</title>
+<style>
+  :root{
+    --sunset-orange:#FF4F59;
+    --sunset-cream:#FDEEEF;
+    --charcoal:#151916;
+    --dark-gray:#4A5158;
+    --light-gray:#E8EBEE;
+    --line-soft:#D5D9DD;
+    --pale-gray:#F5F6F7;
+    --elev-gray:#F8F9FA;
+    --white:#FFFFFF;
+    --ink-hero:#141B1E;
+    --ink-hero-2:#1E2A2E;
+    --ink-hero-3:#162024;
+    --hero-text:#FFFFFF;
+    --hero-sub:#C4CACD;
+    --hero-line:rgba(255,255,255,.10);
+    --panel-dark:#1C2527;
+    --panel-dark-2:#151D1F;
+    --panel-line:rgba(255,255,255,.10);
+    --panel-text:#F2F4F5;
+    --panel-sub:#B9C1C6;
+    --cool-glow:rgba(63,167,196,.16);
+    --radius-md:10px;
+    --radius-lg:16px;
+    --shadow:0 1px 2px rgba(21,25,22,.05);
+    --shadow-hover:0 6px 18px rgba(21,25,22,.10);
+    --card-border:1px solid var(--light-gray);
+    --hero-gradient:linear-gradient(135deg,#141B1E 0%,#1E2A2E 55%,#162024 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Funnel Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+    color:var(--charcoal);
+    background:var(--pale-gray);
+    background-attachment:fixed;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+  header{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--light-gray);position:sticky;top:0;z-index:99}
+  .bar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:16px 0}
+  .brand{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .brand .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sunset-orange)}
+  .brand h1{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  .brand h1 span{color:var(--sunset-orange)}
+  .brand .meta{color:var(--dark-gray);font-size:13px;margin-top:2px}
+  .brand .region-strip{margin-top:4px;gap:12px}
+  nav{padding-bottom:12px}
+  .nav-tabs{display:flex;gap:4px;white-space:nowrap;overflow-x:auto}
+  .tab-btn{
+    padding:9px 14px;border-radius:999px;border:1px solid transparent;
+    background:var(--pale-gray);font-size:13.5px;color:var(--charcoal);
+    cursor:pointer;transition:.2s;white-space:nowrap;
+  }
+  .tab-btn:hover{background:var(--sunset-cream)}
+  .tab-btn.active{background:var(--sunset-orange);color:#fff}
+  main{padding:24px 0 48px}
+  .view-panel{display:none}
+  .view-panel.show{display:block;position:relative}
+  .view-panel > *{position:relative;z-index:1}
+
+  /* Hero */
+  .hero-dark{background:var(--hero-gradient);border:1px solid var(--hero-line);border-radius:var(--radius-lg);padding:38px 36px;margin-bottom:28px;color:var(--hero-text);box-shadow:0 14px 36px rgba(20,27,30,.30),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+  .hero-dark::before{content:"";position:absolute;top:-35%;right:-8%;width:62%;height:130%;background:radial-gradient(circle at 70% 30%,rgba(255,79,89,.20),transparent 62%);z-index:0;pointer-events:none}
+  .hero-dark::after{content:"";position:absolute;bottom:-45%;left:-12%;width:56%;height:150%;background:radial-gradient(circle at 30% 70%,var(--cool-glow),transparent 60%);z-index:0;pointer-events:none}
+  .hero-dark .hero-inner{position:relative;z-index:1;max-width:820px}
+  .hero-dark .hero-decor{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .hero-dark .hero-flags{position:absolute;top:0;right:0;height:100%;width:38%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0}
+  .hero-flags .grid{display:grid;grid-template-columns:repeat(3,56px);gap:16px 18px}
+  .hero-flags .f{width:56px;height:37px;border-radius:4px;overflow:hidden;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+  .hero-dark .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF6B74;margin-bottom:14px}
+  .hero-dark h1{font-size:clamp(24px,3.4vw,31px);font-weight:700;line-height:1.2;letter-spacing:-.015em;max-width:880px;color:var(--hero-text)}
+  .hero-dark .deck{margin-top:14px;color:var(--hero-sub);font-size:15.5px;line-height:1.55;max-width:720px}
+  .hero-dark .verdict{margin-top:18px;padding:15px 18px;border-left:3px solid var(--sunset-orange);background:rgba(255,79,89,.14);border-radius:0 var(--radius-md) var(--radius-md) 0;font-size:15px;line-height:1.55;max-width:760px;color:#F2F3F4}
+
+  /* Section headings */
+  .sec-head{margin:8px 0 16px;scroll-margin-top:88px}
+  .sec-head h2{font-size:23px;letter-spacing:-.01em;margin-bottom:4px}
+  .sec-head .sub{color:var(--dark-gray);font-size:14px}
+  .group-title{font-size:17px;font-weight:700;margin:6px 0 14px;display:flex;flex-direction:column;gap:2px}
+  .group-title span{font-size:13px;font-weight:400;color:var(--dark-gray)}
+  .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--dark-gray)}
+
+  /* Cards */
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+  .insight-card{background:#FFFFFF;border:var(--card-border);border-radius:var(--radius-md);box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .2s,border-color .2s,transform .2s}
+  .insight-card:hover{box-shadow:var(--shadow-hover);border-color:rgba(255,79,89,.35);transform:translateY(-2px)}
+  .card-header{padding:18px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .badges{display:flex;gap:5px;flex-wrap:wrap}
+  .badge{font-size:11px;padding:3px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .badge.region{background:var(--light-gray);color:var(--dark-gray);display:inline-flex;align-items:center;gap:6px}
+  .badge.region.global{background:var(--light-gray);color:var(--dark-gray)}
+  .badge.region .dot{width:7px;height:7px;border-radius:50%;background:var(--region-dot,#9AA1A8);flex:none}
+  .region-strip{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+  .region-strip .rs{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--dark-gray)}
+  .region-strip .rs .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .region-strip .rs .flag{width:16px;height:16px;border-radius:50%;flex:none;overflow:hidden;display:block;box-shadow:0 0 0 1px rgba(21,25,22,.14)}
+  .badge.tag{background:var(--pale-gray);color:var(--dark-gray)}
+  .badge.tier1{background:var(--charcoal);color:var(--white)}
+  .badge.tier2{background:var(--sunset-orange);color:#fff}
+  .badge.tier3{background:var(--pale-gray);border:1px dashed #D5D9DD;color:var(--dark-gray)}
+  .badge.verif-ck{background:transparent;border:1px solid var(--sunset-orange);color:var(--sunset-orange)}
+  .badge.verif-idx{background:var(--light-gray);color:var(--dark-gray)}
+  .badge.pool{background:var(--sunset-cream);color:var(--sunset-orange)}
+  .card-body{padding:0 18px 18px}
+  .card-body h3{font-size:17px;font-weight:600;margin-bottom:6px;line-height:1.3}
+  .meta-line{font-size:12px;color:var(--dark-gray);margin-bottom:8px}
+  .card-body p{font-size:14.5px}
+  .so-what{margin-top:10px;border-left:3px solid var(--sunset-orange);padding-left:10px;color:var(--dark-gray);font-size:14px}
+  .watch{margin-top:8px;font-size:13px;color:var(--dark-gray)}
+  .field-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dark-gray);margin:10px 0 4px}
+  .source-link{margin-top:10px;font-size:13px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .source-link a{color:var(--sunset-orange);text-decoration:underline;text-underline-offset:3px}
+  .source-link .date{color:var(--dark-gray)}
+  .mini-nums{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .mini-num{background:var(--sunset-cream);border-radius:8px;padding:8px 12px;flex:1;min-width:140px}
+  .mini-num .fig{font-size:18px;font-weight:700;color:var(--sunset-orange)}
+  .mini-num .lab{font-size:12px;color:var(--dark-gray);line-height:1.5}
+
+  /* Numbers strip */
+  .numbers-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:24px}
+  .numbers-strip.cols-3{grid-template-columns:repeat(3,1fr)}
+  .numbers-strip.cols-4{grid-template-columns:repeat(4,1fr)}
+  .num-card{background:linear-gradient(160deg,var(--panel-dark) 0%,var(--panel-dark-2) 100%);border:1px solid var(--panel-line);border-radius:var(--radius-md);box-shadow:0 6px 18px rgba(20,27,30,.16);padding:18px 20px;border-top:3px solid var(--sunset-orange);color:var(--panel-text)}
+  .num-card .eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--panel-sub);margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .num-card .fig{font-size:32px;font-weight:700;color:#FF5F6A;letter-spacing:-.015em}
+  .num-card .lab{font-size:13px;color:var(--panel-sub);margin-top:4px;line-height:1.5}
+  .num-card .basis{font-size:12px;color:var(--panel-sub);margin-top:6px;line-height:1.5}
+  .num-card .source-link .date{color:var(--panel-sub)}
+  .num-card .source-link a{color:#FF7B84}
+  .num-card .badge.region{background:rgba(255,255,255,.10);color:var(--panel-text)}
+  .num-card .badge.tier1{background:#fff;color:var(--charcoal)}
+  .num-card .badge.tier3{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:var(--panel-sub)}
+  .num-card .badge.verif-idx{background:rgba(255,255,255,.10);color:var(--panel-sub)}
+  .num-card .badge.verif-ck{border-color:#FF6B74;color:#FF6B74}
+  .trend{font-size:12px;font-weight:700;margin-left:6px}
+  .trend.up{color:#FF5F6A}
+  .trend.down{color:#FF9C8A}
+  .trend.flat{color:var(--panel-sub)}
+
+  /* Takeaway list */
+  .takeaway-list{display:grid;gap:18px}
+  .takeaway{background:#FFFFFF;border:var(--card-border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:26px 26px}
+  .takeaway .tk-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .takeaway .tk-theme{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--sunset-orange)}
+  .takeaway h3{font-size:17px;line-height:1.35}
+  .tk-row{display:grid;gap:4px;margin-top:8px}
+  .tk-row .row-label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dark-gray)}
+  .tk-row p{font-size:14.5px}
+  .tk-forus{margin-top:10px;border-left:3px solid var(--sunset-orange);padding-left:10px;color:var(--dark-gray);font-size:14px}
+  .tk-foot{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--dark-gray)}
+  .tk-foot .horizon{font-weight:700;color:var(--charcoal)}
+  .tk-foot a{color:var(--sunset-orange);text-decoration:underline;text-underline-offset:3px}
+
+  /* Signal rows */
+  .signal-list{display:grid;gap:0;border-top:1px solid var(--light-gray)}
+  .signal-row{display:grid;gap:6px;padding:18px 4px;border-bottom:1px solid var(--light-gray)}
+  .signal-row .signal-text{font-size:14.5px}
+  .signal-row .signal-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--dark-gray)}
+  .signal-row .signal-foot a{color:var(--sunset-orange);text-decoration:underline;text-underline-offset:3px}
+
+  /* Bench ledger */
+  .bench-ledger{display:grid;gap:0;background:var(--white);border:var(--card-border);border-radius:var(--radius-md);box-shadow:var(--shadow);overflow:hidden}
+  .bench-row{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:18px 20px;border-bottom:1px solid var(--light-gray)}
+  .bench-row:last-child{border-bottom:none}
+  .bench-org{font-weight:700;font-size:14.5px;line-height:1.35}
+  .bench-org .org-region{display:block;font-weight:400;font-size:12px;color:var(--dark-gray);margin-top:2px}
+  .bench-main{font-size:14px}
+  .bench-main .bench-line{margin-bottom:6px}
+  .bench-main .line-label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dark-gray);margin-right:6px}
+  .bench-main .lesson{margin-top:6px;color:var(--dark-gray);font-size:13.5px}
+  .bench-main .bench-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--dark-gray)}
+  .bench-main .bench-foot a{color:var(--sunset-orange);text-decoration:underline;text-underline-offset:3px}
+
+  /* Sub tabs */
+  .subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+  .subtab-btn{padding:8px 14px;border-radius:999px;border:1px solid var(--light-gray);background:var(--white);font-size:13px;cursor:pointer;color:var(--charcoal);transition:.2s}
+  .subtab-btn:hover{border-color:var(--sunset-orange);color:var(--sunset-orange)}
+  .subtab-btn.active{background:var(--sunset-orange);border-color:var(--sunset-orange);color:var(--white)}
+  .sub-panel{display:none}
+  .sub-panel.show{display:block}
+
+  /* Filters */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .filter-chip{padding:7px 12px;border-radius:999px;border:1px solid var(--light-gray);background:var(--white);font-size:12.5px;cursor:pointer;color:var(--dark-gray)}
+  .filter-chip.active{background:var(--sunset-orange);color:var(--white);border-color:var(--sunset-orange)}
+
+  /* Stats + table */
+  .stats-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+  .stat-card{flex:1;min-width:140px;background:#FFFFFF;border:var(--card-border);border-radius:var(--radius-md);box-shadow:var(--shadow);padding:18px}
+  .stat-card strong{display:block;font-size:24px;color:var(--sunset-orange)}
+  .stat-card span{font-size:13px;color:var(--dark-gray)}
+  .stat-overview{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .ov-card{flex:1;min-width:180px;background:#FFFFFF;border:var(--card-border);border-radius:var(--radius-md);box-shadow:var(--shadow);padding:18px}
+  .ov-card strong{display:block;font-size:30px;color:var(--sunset-orange)}
+  .ov-card span{font-size:13px;color:var(--dark-gray)}
+  .ov-card small{display:block;margin-top:4px;font-size:11.5px;color:var(--dark-gray)}
+  .stat-groups{display:flex;gap:16px;flex-wrap:wrap}
+  .stat-group{flex:1;min-width:280px;background:#FFFFFF;border:var(--card-border);border-radius:var(--radius-md);box-shadow:var(--shadow);padding:18px}
+  .stat-group h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dark-gray);margin-bottom:12px}
+  .g-row{display:flex;align-items:center;gap:10px;margin:10px 0}
+  .g-label{flex:none;width:130px;font-size:13px;color:var(--charcoal)}
+  .g-num{flex:none;width:60px;text-align:right;font-weight:700;font-size:14px}
+  .g-pct{flex:none;width:52px;text-align:right;font-size:12px;color:var(--dark-gray)}
+  .g-track{flex:1;height:8px;border-radius:999px;background:var(--light-gray);overflow:hidden}
+  .g-track i{display:block;height:100%;border-radius:999px}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;background:var(--white);border:var(--card-border);border-radius:var(--radius-md);box-shadow:var(--shadow);overflow:hidden}
+  th,td{border:1px solid var(--light-gray);padding:10px;text-align:left;font-size:13px;vertical-align:top}
+  th{background:var(--pale-gray);font-weight:700}
+  td a{color:var(--sunset-orange);text-decoration:underline;text-underline-offset:3px}
+  .note-box{margin-top:24px;background:var(--white);border:var(--card-border);border-radius:var(--radius-md);box-shadow:var(--shadow);padding:20px}
+  .note-box h3{margin-bottom:8px}
+  .note-box p{color:var(--dark-gray);font-size:14px;margin-top:6px}
+  .empty-state{padding:40px;text-align:center;color:var(--dark-gray)}
+
+  /* Legend */
+  .legend-ctl{position:relative;flex:none}
+  .legend-toggle{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;border-radius:999px;border:1px solid var(--light-gray);background:var(--white);font-size:13px;color:var(--charcoal)}
+  .legend-toggle:hover{background:var(--pale-gray);border-color:var(--light-gray)}
+  .legend-pop{position:absolute;top:calc(100% + 10px);right:0;width:400px;max-width:calc(100vw - 48px);background:var(--white);border:var(--card-border);border-radius:var(--radius-md);box-shadow:var(--shadow-hover);padding:14px 16px;display:none;z-index:120;max-height:70vh;overflow-y:auto}
+  .legend-pop.open{display:block}
+  .legend-pop-head{font-size:13px;font-weight:700;margin-bottom:8px}
+  .legend-list{display:grid;gap:6px}
+  .legend-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12px;line-height:1.55;color:var(--dark-gray)}
+  .legend-row .badge{flex:none;font-size:10.5px}
+  .legend-row strong{color:var(--charcoal)}
+  .legend-divider{border-top:1px solid var(--light-gray);margin:8px 0}
+
+  footer{border-top:1px solid var(--light-gray);padding:20px 0;color:var(--dark-gray);font-size:12.5px;background:var(--white)}
+
+  /* --- Accent glow on active controls --- */
+  .tab-btn.active{box-shadow:0 0 0 1px rgba(255,79,89,.45),0 4px 16px rgba(255,79,89,.32)}
+  .subtab-btn.active,.filter-chip.active{box-shadow:0 4px 14px rgba(255,79,89,.28)}
+
+  /* --- Row hover highlight --- */
+  .bench-row,.signal-row,table tr{transition:background .18s ease}
+  .bench-row:hover,.signal-row:hover{background:rgba(255,79,89,.05)}
+  table tr:hover{background:rgba(255,79,89,.04)}
+
+  /* --- Hero gradient headline --- */
+  .hero-dark h1{background:linear-gradient(115deg,#FFFFFF 25%,#FFD9DB 62%,#FF8A92 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+  /* --- Entrance motion --- */
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .insight-card,.takeaway,.num-card,.ov-card,.bench-row,.signal-row,.stat-group{animation:rise .5s cubic-bezier(.2,.6,.3,1) both}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  @media (max-width:1100px){
+    .numbers-strip.cols-4{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:768px){
+    .card-grid{grid-template-columns:1fr}
+    .bench-row{grid-template-columns:1fr;gap:8px}
+    .hero-dark h1{font-size:23px}
+    .hero-dark .hero-flags{display:none}
+    .numbers-strip.cols-3,.numbers-strip.cols-4{grid-template-columns:1fr}
+    .brand h1{font-size:21px}
+    .wrap{padding:0 16px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <div class="eyebrow">China &amp; ROA · Strategic Intelligence Briefing</div>
+      <h1>Market and People <span>Radar</span></h1>
+      <p class="meta">Issue 01 · Coverage window 30 Nov – 14 Dec 2026 · Published 14 Dec 2026</p>
+      <div class="region-strip">
+        <span class="rs"><span class="dot" style="background:#FF4F59"></span>China</span>
+        <span class="rs"><span class="dot" style="background:#E8A33D"></span>Japan</span>
+        <span class="rs"><span class="dot" style="background:#2FB8A6"></span>Malaysia</span>
+        <span class="rs"><span class="dot" style="background:#C97B4A"></span>Thailand</span>
+        <span class="rs"><span class="dot" style="background:#3FA7C4"></span>Vietnam</span>
+        <span class="rs"><span class="dot" style="background:#3D6FB0"></span>Singapore</span>
+      </div>
+    </div>
+    <div class="legend-ctl">
+      <button id="legend-toggle" class="legend-toggle" aria-expanded="false" aria-controls="legend-pop">How to read credibility</button>
+      <div id="legend-pop" class="legend-pop" role="dialog" aria-label="Credibility legend">
+        <div class="legend-pop-head">How to read credibility</div>
+        <div class="legend-list">
+          <div class="legend-row"><span class="badge tier1">T1 · Primary</span><span><strong>Primary</strong> — government, regulators, international organizations, company announcements, original reports.</span></div>
+          <div class="legend-row"><span class="badge tier2">T2 · Analysis</span><span><strong>Analysis</strong> — research firms, consulting reports, reputable editorial media.</span></div>
+          <div class="legend-row"><span class="badge tier3">T3 · Claim</span><span><strong>Claim</strong> — vendor blogs, releases, funding news, opinion; leads only, treat cautiously.</span></div>
+          <div class="legend-divider"></div>
+          <div class="legend-row"><span class="badge verif-ck">Cross-checked</span><span>Original opened; date, figures and wording verified, second source where available.</span></div>
+          <div class="legend-row"><span class="badge verif-idx">Indexed only</span><span>Source, title and date confirmed; figures and wording not yet verified against the original. T1 or T2 entries can also appear here.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav>
+    <div class="wrap">
+      <div class="nav-tabs" id="nav-tabs">
+        <button class="tab-btn active" data-view="exec-brief">The Brief</button>
+        <button class="tab-btn" data-view="market-watch">Regional Market Watch</button>
+        <button class="tab-btn" data-view="workforce-pulse">Regional Workforce Pulse</button>
+        <button class="tab-btn" data-view="enterprise-benchmark">Client &amp; Peer Landscape</button>
+        <button class="tab-btn" data-view="startup-spotlight">Startup Spotlight</button>
+        <button class="tab-btn" data-view="review-dash">Credibility</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== The Brief ===== -->
+  <section id="exec-brief" class="view-panel show">
+    <div class="hero-dark hero-main">
+      <svg class="hero-decor" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="hdots" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.3" fill="rgba(255,255,255,.14)"/>
+          </pattern>
+          <pattern id="hgrid" width="44" height="44" patternUnits="userSpaceOnUse">
+            <path d="M44 0H0V44" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect x="160" y="0" width="240" height="300" fill="url(#hgrid)"/>
+        <rect x="160" y="0" width="240" height="300" fill="url(#hdots)"/>
+        <path d="M150,250 C230,200 320,240 420,110" fill="none" stroke="rgba(255,79,89,.32)" stroke-width="1.5"/>
+        <path d="M150,280 C250,240 330,270 420,170" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+        <path d="M180,120 C260,90 330,130 420,70" fill="none" stroke="rgba(63,167,196,.22)" stroke-width="1"/>
+        <circle cx="340" cy="58" r="46" fill="none" stroke="rgba(255,79,89,.22)" stroke-width="1"/>
+      </svg>
+      <div class="hero-flags" aria-hidden="true">
+        <div class="grid">
+          <svg class="f" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DE2910"/><polygon points="7.50,2.00 8.17,4.07 10.35,4.07 8.59,5.35 9.26,7.43 7.50,6.15 5.74,7.43 6.41,5.35 4.65,4.07 6.83,4.07" fill="#FFDE00"/><polygon points="11.20,1.15 11.44,1.88 12.20,1.88 11.58,2.32 11.82,3.05 11.20,2.60 10.58,3.05 10.82,2.32 10.20,1.88 10.96,1.88" fill="#FFDE00"/><polygon points="13.60,3.55 13.84,4.28 14.60,4.28 13.98,4.72 14.22,5.45 13.60,5.00 12.98,5.45 13.22,4.72 12.60,4.28 13.36,4.28" fill="#FFDE00"/><polygon points="13.60,6.95 13.84,7.68 14.60,7.68 13.98,8.12 14.22,8.85 13.60,8.40 12.98,8.85 13.22,8.12 12.60,7.68 13.36,7.68" fill="#FFDE00"/><polygon points="11.20,9.15 11.44,9.88 12.20,9.88 11.58,10.32 11.82,11.05 11.20,10.60 10.58,11.05 10.82,10.32 10.20,9.88 10.96,9.88" fill="#FFDE00"/></svg>
+          <svg class="f" viewBox="0 0 30 20"><rect width="30" height="20" fill="#FFFFFF"/><circle cx="15" cy="10" r="5.6" fill="#BC002D"/></svg>
+          <svg class="f" viewBox="0 0 30 20"><rect width="30" height="20" fill="#FFFFFF"/><g fill="#CC0001"><rect y="0" width="30" height="1.43"/><rect y="2.86" width="30" height="1.43"/><rect y="5.71" width="30" height="1.43"/><rect y="8.57" width="30" height="1.43"/><rect y="11.43" width="30" height="1.43"/><rect y="14.29" width="30" height="1.43"/><rect y="17.14" width="30" height="1.43"/></g><rect width="13" height="10" fill="#010066"/><circle cx="4.6" cy="5" r="3.1" fill="#FFCC00"/><circle cx="5.7" cy="5" r="2.7" fill="#010066"/><circle cx="8.6" cy="5" r="1.1" fill="#FFCC00"/></svg>
+          <svg class="f" viewBox="0 0 30 20"><rect width="30" height="20" fill="#A51931"/><rect y="4" width="30" height="3" fill="#F4F5F8"/><rect y="7" width="30" height="6" fill="#2D2A4A"/><rect y="13" width="30" height="3" fill="#F4F5F8"/></svg>
+          <svg class="f" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA251D"/><polygon points="15.00,5.50 16.01,8.61 19.28,8.61 16.63,10.53 17.65,13.64 15.00,11.72 12.35,13.64 13.37,10.53 10.72,8.61 13.99,8.61" fill="#FFDE00"/></svg>
+          <svg class="f" viewBox="0 0 30 20"><rect width="30" height="20" fill="#FFFFFF"/><rect width="30" height="10" fill="#EF3340"/><circle cx="4.6" cy="5" r="3" fill="#FFFFFF"/><circle cx="5.6" cy="5" r="2.6" fill="#EF3340"/><g fill="#FFFFFF"><circle cx="8.4" cy="3.4" r=".5"/><circle cx="9.6" cy="5" r=".5"/><circle cx="8.4" cy="6.6" r=".5"/></g></svg>
+        </div>
+      </div>
+      <div class="hero-inner">
+        <div class="eyebrow">The Brief</div>
+        <h1>What matters most this period, at a glance.</h1>
+        <p class="deck">A conclusion-first read on AI adoption, market moves, people and cost across China &amp; ROA and global markets.</p>
+        <div class="verdict" id="eb-verdict"></div>
+      </div>
+    </div>
+
+    <div class="sec-head" id="sec-eb-takeaways">
+      <h2>Key Takeaways</h2>
+      <p class="sub">The most valuable takeaways and analysis this period, grouped by theme.</p>
+    </div>
+    <div id="eb-takeaways" class="takeaway-list"></div>
+
+    <div class="sec-head" id="sec-eb-numbers">
+      <h2>The Numbers</h2>
+      <p class="sub">Key figures behind this period's signals, with basis and trend.</p>
+    </div>
+    <div id="eb-numbers" class="numbers-strip cols-3"></div>
+
+    <div class="sec-head" id="sec-eb-signals">
+      <h2>Signal Lines</h2>
+      <p class="sub">Single-line observations to track; standalone points remain here and are not elevated to Takeaways.</p>
+    </div>
+    <div id="eb-signals" class="signal-list"></div>
+  </section>
+
+  <!-- ===== Regional Market Watch ===== -->
+  <section id="market-watch" class="view-panel">
+    <div class="hero-dark">
+      <svg class="hero-decor" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <g fill="rgba(255,255,255,.10)">
+          <circle cx="220" cy="126" r="1.5"/><circle cx="252" cy="120" r="1.5"/><circle cx="284" cy="132" r="1.5"/><circle cx="316" cy="122" r="1.5"/><circle cx="348" cy="130" r="1.5"/><circle cx="380" cy="124" r="1.5"/>
+          <circle cx="220" cy="176" r="1.5"/><circle cx="252" cy="184" r="1.5"/><circle cx="284" cy="172" r="1.5"/><circle cx="316" cy="182" r="1.5"/><circle cx="348" cy="174" r="1.5"/><circle cx="380" cy="180" r="1.5"/>
+        </g>
+        <path d="M200,176 L238,148 L276,164 L314,126 L352,146 L388,118" fill="none" stroke="rgba(255,79,89,.38)" stroke-width="1.8"/>
+        <path d="M200,188 H388" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+        <circle cx="238" cy="148" r="2.5" fill="rgba(255,255,255,.75)"/>
+        <circle cx="314" cy="126" r="3.5" fill="#FF5F6A"/>
+        <circle cx="314" cy="126" r="9" fill="none" stroke="rgba(255,95,106,.35)" stroke-width="1"/>
+        <circle cx="388" cy="118" r="2.5" fill="rgba(255,255,255,.75)"/>
+      </svg>
+      <div class="eyebrow">Regional Market Watch</div>
+      <h1>What moved this period: AI, business, technology, policy and people.</h1>
+      <p class="deck">Market, provider and policy moves this period, read from macro to micro; AI-led developments are weighted first.</p>
+    </div>
+    <div class="subtabs" id="watch-tabs"></div>
+    <div id="watch-groups"></div>
+  </section>
+
+  <!-- ===== Workforce Pulse ===== -->
+  <section id="workforce-pulse" class="view-panel">
+    <div class="hero-dark">
+      <svg class="hero-decor" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <g fill="rgba(255,255,255,.10)">
+          <circle cx="220" cy="126" r="1.5"/><circle cx="252" cy="120" r="1.5"/><circle cx="284" cy="132" r="1.5"/><circle cx="316" cy="122" r="1.5"/><circle cx="348" cy="130" r="1.5"/><circle cx="380" cy="124" r="1.5"/>
+          <circle cx="220" cy="176" r="1.5"/><circle cx="252" cy="184" r="1.5"/><circle cx="284" cy="172" r="1.5"/><circle cx="316" cy="182" r="1.5"/><circle cx="348" cy="174" r="1.5"/><circle cx="380" cy="180" r="1.5"/>
+        </g>
+        <g fill="rgba(63,167,196,.22)">
+          <rect x="236" y="142" width="10" height="44" rx="3"/>
+          <rect x="256" y="126" width="10" height="60" rx="3"/>
+          <rect x="276" y="150" width="10" height="36" rx="3"/>
+          <rect x="296" y="132" width="10" height="54" rx="3"/>
+          <rect x="316" y="146" width="10" height="40" rx="3"/>
+          <rect x="336" y="128" width="10" height="58" rx="3"/>
+          <rect x="356" y="152" width="10" height="34" rx="3"/>
+        </g>
+        <path d="M236,188 H376" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+      </svg>
+      <div class="eyebrow">Regional Workforce Pulse</div>
+      <h1>Supply, pay, people cost and restructuring across markets.</h1>
+      <p class="deck">Talent-supply and people-cost signals, balancing recent moves with longer structural trends.</p>
+    </div>
+    <div class="sec-head">
+      <h2>Numbers strip</h2>
+      <p class="sub">Cross-module picks for the period; not duplicated within a module.</p>
+    </div>
+    <div id="pulse-strip" class="numbers-strip cols-4"></div>
+    <div class="subtabs" id="pulse-tabs"></div>
+    <div id="pulse-groups"></div>
+  </section>
+
+  <!-- ===== Client & Peer Landscape ===== -->
+  <section id="enterprise-benchmark" class="view-panel">
+    <div class="hero-dark">
+      <svg class="hero-decor" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <g fill="rgba(255,255,255,.10)">
+          <circle cx="220" cy="126" r="1.5"/><circle cx="380" cy="124" r="1.5"/>
+          <circle cx="220" cy="176" r="1.5"/><circle cx="380" cy="180" r="1.5"/>
+        </g>
+        <rect x="236" y="128" width="40" height="52" rx="9" fill="rgba(255,255,255,.13)"/>
+        <rect x="328" y="128" width="40" height="52" rx="9" fill="rgba(63,167,196,.20)"/>
+        <path d="M276,154 L328,154" stroke="rgba(255,255,255,.18)" stroke-width="1.4" stroke-dasharray="4 4"/>
+      </svg>
+      <div class="eyebrow">Client &amp; Peer Landscape</div>
+      <h1>Client and competitor moves, with implications for bids and delivery.</h1>
+      <p class="deck">Benchmarking reference clients and competitors; only organisations with a verifiable move in the period are listed.</p>
+    </div>
+    <div class="subtabs" id="land-subtabs">
+      <button class="subtab-btn active" data-sub="clients">Client Moves</button>
+      <button class="subtab-btn" data-sub="competitors">Competitor Moves</button>
+    </div>
+    <div class="filters" id="land-filters"></div>
+    <div id="land-groups"></div>
+  </section>
+
+  <!-- ===== Startup Spotlight ===== -->
+  <section id="startup-spotlight" class="view-panel">
+    <div class="hero-dark">
+      <svg class="hero-decor" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <g fill="rgba(255,255,255,.10)">
+          <circle cx="220" cy="126" r="1.5"/><circle cx="252" cy="120" r="1.5"/><circle cx="284" cy="132" r="1.5"/><circle cx="316" cy="122" r="1.5"/><circle cx="348" cy="130" r="1.5"/>
+          <circle cx="220" cy="176" r="1.5"/><circle cx="252" cy="184" r="1.5"/><circle cx="284" cy="172" r="1.5"/><circle cx="316" cy="182" r="1.5"/><circle cx="348" cy="174" r="1.5"/>
+        </g>
+        <path d="M200,184 C250,160 310,138 388,112" fill="none" stroke="rgba(255,79,89,.34)" stroke-width="1.8" stroke-dasharray="5 5"/>
+        <circle cx="388" cy="112" r="3.5" fill="#FF5F6A"/>
+        <circle cx="388" cy="112" r="9" fill="none" stroke="rgba(255,95,106,.35)" stroke-width="1"/>
+        <circle cx="300" cy="156" r="2.5" fill="rgba(255,255,255,.75)"/>
+        <circle cx="244" cy="176" r="2" fill="rgba(255,255,255,.45)"/>
+        <path d="M356,120 l2.2,4.6 4.6,.6 -3.3,3.2 .8,4.6 -4.3,-2.3 -4.3,2.3 .8,-4.6 -3.3,-3.2 4.6,-.6 Z" fill="rgba(255,215,120,.6)"/>
+      </svg>
+      <div class="eyebrow">Startup Spotlight</div>
+      <h1>Emerging AI tools and companies to watch.</h1>
+      <p class="deck">Early signals from outside the fixed pool. Sources are pending verification; these are leads only, not benchmark conclusions.</p>
+    </div>
+    <div id="startup-grid" class="card-grid"></div>
+  </section>
+
+  <!-- ===== Credibility ===== -->
+  <section id="review-dash" class="view-panel">
+    <div class="hero-dark">
+      <svg class="hero-decor" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <g fill="rgba(255,255,255,.10)">
+          <circle cx="220" cy="126" r="1.5"/><circle cx="252" cy="120" r="1.5"/><circle cx="380" cy="124" r="1.5"/><circle cx="220" cy="176" r="1.5"/><circle cx="252" cy="184" r="1.5"/><circle cx="380" cy="180" r="1.5"/>
+        </g>
+        <path d="M300,116 L336,130 V164 C336,188 318,200 300,206 C282,200 264,188 264,164 V130 Z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+        <path d="M288,158 L298,168 L316,148" fill="none" stroke="#FF5F6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="300" cy="116" r="2.5" fill="rgba(255,255,255,.75)"/>
+      </svg>
+      <div class="eyebrow">Credibility</div>
+      <h1>Where every item comes from, and how it has been checked.</h1>
+      <p class="deck">Source tiers, verification status and the audit trail for this issue. This section carries no opinion.</p>
+    </div>
+    <div class="stats-row" id="review-stats"></div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Pillar</th><th>Region</th><th>Headline</th><th>Tier</th><th>Verification</th><th>Date</th><th>Source</th><th>Note</th>
+          </tr>
+        </thead>
+        <tbody id="review-table-body"></tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <h3>How this issue is graded</h3>
+      <p>Tier and verification measure two different things. Tier is the authority of the source itself — T1 primary, T2 analysis, T3 claim. Verification is how far we have checked that entry. For an Indexed-only entry, the figures and wording remain to be re-read against the original. Every item links to its original source and states its date. Items we cannot trace to a usable source are excluded rather than published as fact. Open the original before relying on T2 details or any T3 claim.</p>
+      <p>Why most items are Indexed-only this issue. An item is marked Cross-checked only when we open the original source and verify its date, key figures and wording line by line — ideally with a second independent source corroborating the point. Many regional labour statistics, press reposts, vendor releases and funding reports appear in a single outlet, and some primary reports sit behind paywalls or are only on the issuing site, so a second corroborating source is not available. Rather than overstate confidence, such items stay Indexed-only: the outlet, headline and date are confirmed and the link works, but we have not yet re-read the figures and wording against the original document. In future issues, T1 government and company announcements will be checked back to the primary document first, and T2 items will be matched to the original report wherever one exists.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Market and People Radar — China &amp; ROA · Issue 01 · Biweekly. The window centers on the latest two weeks; selected earlier representative events are retained with their original dates and flagged as non-current. Items are curated from public sources; conclusions should be checked against the original source, and T3 claims are leads only. External links lead to third-party sources; the Hub does not endorse any vendor listed in Startup Spotlight or Landscape.
+  </div>
+</footer>
+
+<script>
+/* ===================== Data ===================== */
+const REGION_LABEL = {CN:"China", JP:"Japan", MY:"Malaysia", TH:"Thailand", VN:"Vietnam", SG:"Singapore", GLOBAL:"Global"};
+const REGION_DOT = {CN:"#FF4F59", JP:"#E8A33D", MY:"#2FB8A6", TH:"#C97B4A", VN:"#3FA7C4", SG:"#3D6FB0", GLOBAL:"#9AA1A8"};
+const INIT_LABEL = {"ai-tech":"AI & Technology", "ops-delivery":"Operations & Delivery", "people-org":"People & Organization", "commercial":"Commercial & Competitive"};
+const ACTION_LABEL = {"learn":"Learn", "attack":"Attack", "defend":"Defend"};
+const TYPE_LABEL = {"venture":"Venture", "product":"Product", "launch":"Launch"};
+
+const WATCH_CATS = [
+  {id:"sec-watch-ai",    label:"AI & Business Moves",        sub:"AI applied to operations, delivery and business processes."},
+  {id:"sec-watch-tech",  label:"Tech & Platform Moves",     sub:"New products, platforms and tech releases from leaders and providers."},
+  {id:"sec-watch-market",label:"Market & Competitive Signals", sub:"Deals, demand shifts, M&A and moves reshaping the landscape."},
+  {id:"sec-watch-policy",label:"Policy & Regulation",       sub:"AI, data and business rules taking effect this period."},
+  {id:"sec-watch-people",label:"People & Organization Signals", sub:"Org and delivery-model moves; labour-market signals sit in Pulse."}
+];
+
+const PULSE_MODS = [
+  {id:"sec-pulse-supply", label:"Employment & Talent Supply", sub:"Employment, talent supply and pipeline."},
+  {id:"sec-pulse-cost",   label:"Pay & People Cost",          sub:"Pay, inflation and people cost."},
+  {id:"sec-pulse-actions",label:"Workforce Actions & Restructuring", sub:"Layoffs, freezes and employment-model moves."},
+  {id:"sec-pulse-policy", label:"Labor Policy & Regulation", sub:"Rules affecting cost and flexibility."},
+  {id:"sec-pulse-skills", label:"Skills & AI Impact",          sub:"Skills demand and AI's effect on roles and structure."}
+];
+
+const VERDICT = "Regional agents move to production, pay diverges, and policy flags AI's job impact; bids must lead with value, not headcount.";
+
+const TAKEAWAYS = [
+  {
+    theme:"AI & Operations",
+    headline:"Agents move from pilot to deployed capability",
+    what:"Agentic assistants and standard AI agents launched commercially in Malaysia and Japan, while reusable platform assets were rolled out across APAC and on global cloud platforms this period.",
+    analysis:"Delivery competition is shifting from proof-of-concept to deployed, measurable capability; headcount-based pricing is under pressure.",
+    forus:"Refresh two active bids with outcome-based delivery language within 30 days.",
+    horizon:"Next 30–60d",
+    refs:["watch-my-01","watch-sg-01","watch-jp-02","watch-g-02"],
+    tags:["AI","Operations"]
+  },
+  {
+    theme:"Market & Clients",
+    headline:"Competitors land AI-led deals and GCC staff transfers",
+    what:"Global IT and consulting peers announced AI-led transformation collaborations, a large finance-operations outsourcing arrangement with staff transfer, and an APAC AI excellence centre.",
+    analysis:"Work is moving to providers that pair AI with transitioned delivery teams; scope and people transfer are packaged together, not sold separately.",
+    forus:"Map our pipeline deals for staff-transfer and outcome-pricing patterns before the next bid cycle.",
+    horizon:"Next 30–60d",
+    refs:["land-comp-g-01","land-comp-g-02","land-comp-g-04"],
+    tags:["Market","Competitive"]
+  },
+  {
+    theme:"People & Cost",
+    headline:"Real pay diverges sharply across markets",
+    what:"Thailand real wages fell 2.3% YoY in Q2; Singapore real income growth slowed; Japan nominal pay held up while household spending softened; Malaysia formal-sector median wage rose 4.8%.",
+    analysis:"Cost and talent pressure is uneven by market; a single regional pay assumption will misprice delivery and retention.",
+    forus:"Recheck location cost models against each market's real-wage trend before resourcing new awards.",
+    horizon:"Now",
+    refs:["pulse-th-01","pulse-sg-03","pulse-jp-03","pulse-my-01"],
+    tags:["People","Cost"]
+  },
+  {
+    theme:"Risk & Policy",
+    headline:"Policy turns to AI's employment impact",
+    what:"China's Central Economic Work Conference put monitoring and assessment of AI's employment impact into the employment-first policy; Singapore's NWC issued a positive-leaning 2026/27 pay guideline for lower-wage workers.",
+    analysis:"Regulators and tripartite bodies will expect workforce transition and reskilling narratives alongside AI deployments.",
+    forus:"Prepare a short transition-and-reskilling talking point for client AI proposals.",
+    horizon:"Next 30–60d",
+    refs:["watch-cn-02","pulse-sg-02"],
+    tags:["Risk","Policy"]
+  }
+];
+
+const NUMBERS = [
+  {figure:"20.2M", label:"Customers reached via AWS Quick on CelcomDigi's network", region:"MY", basis:"Announced 8 Dec 2026; subscriber base reported by telco", trend:"up", ref:"watch-my-01"},
+  {figure:"3,000", label:"BP staff transferring to Wipro under finance-ops arrangement", region:"GLOBAL", basis:"Reported 28 Nov 2026; effective 2027, subject to conditions", trend:"up", ref:"land-comp-g-04"},
+  {figure:"18.0%", label:"Urban youth unemployment, aged 16–24 (Sep)", region:"CN", basis:"NBS survey; eased from 18.9% in Aug; 12.7M 2026 graduates entered the market", trend:"down", ref:"pulse-cn-03"},
+  {figure:"1.19", label:"Active job openings-to-applicants ratio", region:"JP", basis:"MHLW Oct 2026, seasonally adjusted; unemployment 2.4%", trend:"flat", ref:"pulse-jp-04"},
+  {figure:"9.07%", label:"Youth unemployment, aged 15–24", region:"VN", basis:"GSO Q3 2026; national working-age rate 2.22%", trend:"up", ref:"pulse-vn-03"},
+  {figure:"−2.3%", label:"Real wage growth, YoY", region:"TH", basis:"Q2 2026, KKP assessment at 12 Dec forum", trend:"down", ref:"pulse-th-01"}
+];
+
+const SIGNALS = [
+  {line:"Huawei Cloud opens 5,000+ general and 1,000+ industry agent assets for APAC; commercial availability outside China slated 30 Dec.", ref:"watch-sg-01", tag:"AI · Platform"},
+  {line:"SAP Japan's standard AI agent is now GA; a no-API UI Agent also appeared on the Japanese market.", refs:["watch-jp-02","watch-jp-03"], tag:"AI · Japan"},
+  {line:"Concentrix signed a multi-year Formula E partnership and appointed a new CFO this period.", refs:["land-comp-g-03","watch-g-04"], tag:"Competitor · Global"},
+  {line:"Vietnamese outsourcers remain junior-heavy; AI use in code is constrained by client policy.", ref:"pulse-vn-02", tag:"Skills · Vietnam"},
+  {line:"Dgloss raised a ¥300M Series A for AI cold-calling in Tokyo.", ref:"start-jp-01", tag:"Startup · Japan"},
+  {line:"Accenture reported productivity per head up 5%; its FY Q1 result lands 17 Dec — watch whether organic growth holds.", ref:"watch-g-03", tag:"Market · Global"}
+];
+
+const ITEMS = [
+  /* ---- Watch ---- */
+  {id:"watch-my-01", pillar:"market-watch", region:"MY", category:"sec-watch-ai",
+    headline:"CelcomDigi rolls out AWS Quick to 20.2M customers",
+    summary:"Malaysia's CelcomDigi announced it will distribute AWS Quick, an agentic assistant for research, task automation and content creation, across its 20.2M+ customers; it is described as the first non-US telco to do so.",
+    signal:"Agentic CX moves from pilot to carrier-scale distribution in MY.",
+    numbers:[{figure:"20.2M+", label:"customers"}],
+    tags:["CX","Agentic"], tier:"T3", verification:"Indexed-only", date:"2026-12-08",
+    source:"Skatsa Data Integra", link:"https://www.skatsa.com/news/celcomdigi-aws-quick-agentic-assistant-distribution", note:"Telco-published figures"},
+
+  {id:"watch-sg-01", pillar:"market-watch", region:"SG", category:"sec-watch-tech",
+    headline:"Huawei Cloud launches APAC agent platforms at INSPIRE",
+    summary:"Huawei Cloud unveiled AgentArts, its open-source edition openJiuwen, and the CodeArts coding agent for APAC at INSPIRE APAC 2026 in Singapore; AgentArts carries 5,000+ general and 1,000+ industry assets, with commercial availability outside China set for 30 Dec 2026 and CodeArts overseas on 30 Jan 2027.",
+    signal:"A Chinese cloud is packaging reusable agent assets for regional enterprises.",
+    numbers:[{figure:"5,000+", label:"general assets"},{figure:"1,000+", label:"industry assets"}],
+    tags:["Cloud","Agents"], tier:"T2", verification:"Indexed-only", date:"2026-12-10",
+    source:"Tech in Asia", link:"https://www.techinasia.com/news/huawei-cloud-launches-ai-agent-platforms-apac-market", note:""},
+
+  {id:"watch-jp-02", pillar:"market-watch", region:"JP", category:"sec-watch-tech",
+    headline:"SAP Japan rolls out standard AI agent on GA",
+    summary:"SAP Japan began general rollout of a standard AI agent for core business operations, alongside the new \"Joule Work\" UX and a development foundation.",
+    signal:"Packaged ERP agents are reaching GA on the Japanese market.",
+    tags:["ERP","Agent"], tier:"T2", verification:"Indexed-only", date:"2026-12-01",
+    source:"ZDNET Japan", link:"https://japan.zdnet.com/article/35255697/", note:""},
+
+  {id:"watch-jp-03", pillar:"market-watch", region:"JP", category:"sec-watch-tech",
+    headline:"Techtouch ships UI Agent for legacy systems",
+    summary:"Techtouch released Techtouch UI Agent, which operates legacy business systems from the screen where no API exists, reusing existing systems and internal AI.",
+    signal:"Screen-level automation targets systems without modern integration.",
+    tags:["Automation","Legacy"], tier:"T3", verification:"Indexed-only", date:"2026-12-11",
+    source:"CNET Japan / PR TIMES", link:"https://japan.cnet.com/release/31232179/", note:"Vendor release"},
+
+  {id:"watch-g-02", pillar:"market-watch", region:"GLOBAL", category:"sec-watch-tech",
+    headline:"Bedrock adds Claude Managed Agents preview",
+    summary:"Amazon Bedrock introduced Claude Managed Agents in preview, expanding managed agent tooling for builders on the platform.",
+    signal:"Major clouds keep deepening managed-agent surfaces.",
+    tags:["Cloud","Agents"], tier:"T1", verification:"Cross-checked", date:"2026-12-11",
+    source:"AWS ML Blog", link:"https://aws.amazon.com/cn/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/", note:""},
+
+  {id:"watch-g-03", pillar:"market-watch", region:"GLOBAL", category:"sec-watch-market",
+    headline:"Accenture productivity up per head; Q1 result due 17 Dec",
+    summary:"Analysis of Accenture's FY2026 shows revenue per person up 5%, utilisation at 93%, and adjusted operating margin at 15.8% (+20 bps); the next FY Q1 report is due 17 Dec 2026, testing whether AI productivity lifts organic growth.",
+    signal:"Peer productivity gains are real, but growth still leans on acquisitions.",
+    numbers:[{figure:"+5%", label:"revenue/head"},{figure:"93%", label:"utilisation"},{figure:"15.8%", label:"op. margin"}],
+    tags:["Competitive","Productivity"], tier:"T2", verification:"Indexed-only", date:"2026-12-12",
+    source:"AInvest", link:"https://www.ainvest.com/news/accentures-productivity-gains-are-real-its-growth-is-still-bought-2612/", note:"Analyst view; FY Q1 due 17 Dec"},
+
+  {id:"watch-my-02", pillar:"market-watch", region:"MY", category:"sec-watch-market",
+    headline:"Aolani and NVIDIA expand SEA AI factory capacity",
+    summary:"Aolani partnered with NVIDIA to expand AI factory infrastructure across Southeast Asia, bringing total capacity above 100 MW; 22,000 GPUs are planned across Malaysia and the Philippines in early 2027.",
+    signal:"Compute build-out in MY/PH continues ahead of regional AI demand.",
+    numbers:[{figure:"100+ MW", label:"AI factory capacity"},{figure:"22,000", label:"GPUs planned"}],
+    tags:["Compute","Infra"], tier:"T3", verification:"Indexed-only", date:"2026-12-14",
+    source:"The Times Australia", link:"https://www.thetimes.com.au/news/news-from-asia/52643-aolani-collaborates-with-nvidia-to-expand-ai-factory-infrastructure-across-southeast-asia", note:"Capacity figures planned"},
+
+  {id:"watch-cn-01", pillar:"market-watch", region:"CN", category:"sec-watch-market",
+    headline:"China core AI industry tops RMB 1.2T",
+    summary:"Official figures put China's core AI industry above RMB 1.2T with more than 6,600 enterprises; AI adoption among major manufacturers has exceeded 30% since the late-2025 manufacturing AI initiative.",
+    signal:"Domestic AI supply and manufacturing integration are scaling fast.",
+    numbers:[{figure:"RMB 1.2T+", label:"core AI industry"},{figure:"6,600+", label:"enterprises"},{figure:">30%", label:"mfr. adoption"}],
+    tags:["AI","Industry"], tier:"T1", verification:"Cross-checked", date:"2026-12-02",
+    source:"State Council (English)", link:"http://english.www.gov.cn/news/202612/02/content_WS6b1015d0c6d00ca5f9a0ebb9.html", note:""},
+
+  {id:"watch-cn-02", pillar:"market-watch", region:"CN", category:"sec-watch-policy",
+    headline:"AI job impact written into top economic policy",
+    summary:"The Central Economic Work Conference explicitly called for strengthening monitoring, assessment and effective response to AI's employment impact, alongside advancing the \"AI Plus\" initiative and AI governance — the first time AI employment impact enters this policy framework.",
+    signal:"Employment-risk monitoring is moving from industry debate to state policy agenda.",
+    tags:["Policy","AI Jobs"], tier:"T2", verification:"Indexed-only", date:"2026-12-11",
+    source:"CGTN", link:"https://news.cgtn.com/news/2026-12-11/China-expands-AI-agenda-to-jobs-industry-and-security-1SNjdEY0aCA/p.html", note:""},
+
+  {id:"watch-g-04", pillar:"market-watch", region:"GLOBAL", category:"sec-watch-people",
+    headline:"Concentrix appoints new CFO",
+    summary:"Chinnu Susan Varghese assumed the CFO role on 1 Dec 2026, succeeding Andre Valentine after the 3 Nov transition announcement; board-approved base and equity terms reported.",
+    signal:"Leadership change at a top-tier direct operations peer.",
+    tags:["Leadership"], tier:"T3", verification:"Indexed-only", date:"2026-12-03",
+    source:"TipRanks", link:"https://www.tipranks.com/news/company-announcements/concentrix-appoints-new-director-and-chief-financial-officer", note:""},
+
+  /* ---- Pulse ---- */
+  {id:"pulse-jp-01", pillar:"workforce-pulse", region:"JP", module:"sec-pulse-supply",
+    headline:"Labor shortage tightens across industries",
+    summary:"The December Tankan employment conditions D.I. stood at −38 across all industries and firm sizes, with SMEs and non-manufacturing firms most stretched; analysts expect continued upward pressure on wages.",
+    watch:"Supply tightness keeps JP delivery cost and retention risk elevated.",
+    numbers:[{figure:"−38", label:"employment D.I."}],
+    tags:["Supply","Shortage"], tier:"T2", verification:"Indexed-only", date:"2026-12-14",
+    source:"Sina Finance / Mizuho", link:"https://finance.sina.com.cn/stock/bxjj/2026-12-14/doc-inkeaher3103022.shtml", note:""},
+
+  {id:"pulse-sg-01", pillar:"workforce-pulse", region:"SG", module:"sec-pulse-supply",
+    headline:"4,800 residents retrenched in 3Q 2026",
+    summary:"MOM labour statistics record 4,800 employees retrenched in 3Q 2026; the 2Q 2026 resident re-entry rate was 54.9%, and median income rose 2.2% year on year.",
+    watch:"Restructuring remains concentrated in outward-oriented sectors.",
+    numbers:[{figure:"4,800", label:"retrenched"},{figure:"54.9%", label:"re-entry"},{figure:"+2.2%", label:"median income"}],
+    tags:["Restructuring","Supply"], tier:"T1", verification:"Cross-checked", date:"2026-12-11",
+    source:"MOM Statistics", link:"https://stats.mom.gov.sg/", note:""},
+
+  {id:"pulse-cn-03", pillar:"workforce-pulse", region:"CN", module:"sec-pulse-supply",
+    headline:"Youth jobless rate eases off peak; record graduates enter market",
+    summary:"MOHRSS reports Jan–Sep 2026 urban new employment of 10.52 million, 87.7% of the annual target, with the surveyed jobless rate averaging 5.2%. NBS survey unemployment for urban 16–24-year-olds not in school eased to 18.0% in September from 18.9% in August as graduates settled; a record 12.7 million university graduates entered the 2026 job market.",
+    watch:"Entry-level supply pressure stays high; fresh-graduate hiring and reskilling demand will persist in CN.",
+    numbers:[{figure:"10.52M", label:"new jobs Jan–Sep"},{figure:"5.2%", label:"avg surveyed jobless"},{figure:"18.0%", label:"youth 16–24, Sep"},{figure:"12.7M", label:"graduates 2026"}],
+    tags:["Supply","Youth"], tier:"T1", verification:"Cross-checked", date:"2026-11-10",
+    source:"MOHRSS / NBS", link:"https://chinajob.mohrss.gov.cn/h5/c/2026-11-10/639126.shtml", note:"Youth rate is Sep NBS figure; graduates count for 2026 cohort"},
+
+  {id:"pulse-jp-04", pillar:"workforce-pulse", region:"JP", module:"sec-pulse-supply",
+    headline:"Job-to-applicant ratio holds at 1.19; unemployment 2.4%",
+    summary:"MHLW: the October 2026 active job openings-to-applicants ratio was 1.19, unchanged from September; the seasonally adjusted unemployment rate held at 2.4%. The new job openings ratio slipped 0.10 to 2.09, with both openings and applicants declining.",
+    watch:"Demand still outpaces jobseekers in JP, but marginal openings are cooling; staffing leverage remains firm.",
+    numbers:[{figure:"1.19", label:"openings-to-applicants"},{figure:"2.4%", label:"unemployment"},{figure:"2.09", label:"new openings ratio"}],
+    tags:["Supply","Vacancy"], tier:"T1", verification:"Cross-checked", date:"2026-12-01",
+    source:"MHLW / MIC Statistics Bureau", link:"https://www.mhlw.go.jp/stf/newpage_77601.html", note:"October 2026, seasonally adjusted"},
+
+  {id:"pulse-my-02", pillar:"workforce-pulse", region:"MY", module:"sec-pulse-supply",
+    headline:"Unemployment edges up to 3.0% in October",
+    summary:"DOSM: October 2026 labour force was 17.41 million; the unemployed rose 3.5 thousand to 516.7 thousand, lifting the jobless rate 0.1pp to 3.0% (September 2.9%). Q3 job vacancies eased 0.2% year on year.",
+    watch:"The MY labour market is stable but loosening slightly; entry-level and vacancy demand bears watching.",
+    numbers:[{figure:"3.0%", label:"unemployment"},{figure:"516.7k", label:"unemployed"},{figure:"17.41M", label:"labour force"}],
+    tags:["Supply","Vacancy"], tier:"T1", verification:"Indexed-only", date:"2026-12-11",
+    source:"DOSM Malaysia", link:"https://www.dosm.gov.my/portal-main/release-content/labour-force-statistics-oct2026", note:"October 2026 labour force statistics"},
+
+  {id:"pulse-th-02", pillar:"workforce-pulse", region:"TH", module:"sec-pulse-supply",
+    headline:"Unemployment ticks up to 1.02%; under-employed count jumps",
+    summary:"NESDC Q3 2026: unemployment rose to 1.02% (about 430k) from 0.76% a year earlier; quasi-unemployed in low-hour work rose 29.1% YoY to about 2.1 million, steeper outside agriculture. Employment reached 42.1 million, up 5.7% YoY.",
+    watch:"Headline jobless is low, but under-employment and hours weakness signal softer labour demand in TH.",
+    numbers:[{figure:"1.02%", label:"unemployment"},{figure:"2.1M", label:"under-employed"},{figure:"+29.1%", label:"under-employed YoY"}],
+    tags:["Supply","Under-Employment"], tier:"T1", verification:"Cross-checked", date:"2026-11-23",
+    source:"NESDC / Xinhua", link:"https://www.nesdc.go.th/wp-content/uploads/2026/11/Press_Q3-69_EN_26.11.22.pdf", note:"Q3 2026 Social Outlook"},
+
+  {id:"pulse-vn-03", pillar:"workforce-pulse", region:"VN", module:"sec-pulse-supply",
+    headline:"Youth unemployment runs at 9.07%, four times the national rate",
+    summary:"GSO Q3 2026: unemployment among 15–24-year-olds was 9.07% (+0.40pp QoQ, +0.10pp YoY), versus the national working-age rate of 2.22%; about 1.6 million young people are in the neither-employed, -in-education nor -training group.",
+    watch:"The junior talent pool is large but entry-level matching is weak; skills mismatch and training remain the bottleneck in VN.",
+    numbers:[{figure:"9.07%", label:"youth 15–24 unemployment"},{figure:"2.22%", label:"national working-age"},{figure:"1.6M", label:"young NEETs"}],
+    tags:["Supply","Youth"], tier:"T1", verification:"Cross-checked", date:"2026-12-08",
+    source:"GSO Vietnam / Nhan Dan", link:"https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/", note:"Q3 2026 labour force survey"},
+
+  {id:"pulse-jp-02", pillar:"workforce-pulse", region:"JP", module:"sec-pulse-cost",
+    headline:"BOJ survey: regional firms expect pay rises to persist",
+    summary:"A BOJ branch-network survey found many regional firms expect FY2027 pay rises broadly in line with FY2026; firms remain positive on wage setting, supporting the wage–price cycle case.",
+    watch:"Nominal wage pressure in JP looks sticky into next fiscal year.",
+    tags:["Pay","Wages"], tier:"T2", verification:"Indexed-only", date:"2026-12-11",
+    source:"Sina Finance / BOJ report", link:"https://finance.sina.com.cn/stock/bxjj/2026-12-11/doc-inkctqzq6001666.shtml", note:""},
+
+  {id:"pulse-jp-03", pillar:"workforce-pulse", region:"JP", module:"sec-pulse-cost",
+    headline:"Real wages up, but household spending keeps sliding",
+    summary:"Japan's inflation-adjusted real wages rose 0.9% YoY for a tenth straight month while nominal pay rose 3.6%; household spending fell 1.4% YoY for an eleventh consecutive month.",
+    watch:"Pay is holding but consumption remains weak — demand, not pay, is the drag.",
+    numbers:[{figure:"+0.9%", label:"real wage"},{figure:"+3.6%", label:"nominal pay"},{figure:"−1.4%", label:"spending"}],
+    tags:["Pay","Demand"], tier:"T2", verification:"Indexed-only", date:"2026-12-08",
+    source:"Eastmoney", link:"https://finance.eastmoney.com/a/202612083949962725.html", note:""},
+
+  {id:"pulse-sg-02", pillar:"workforce-pulse", region:"SG", module:"sec-pulse-cost",
+    headline:"NWC 2026/2027 guidelines turn positive-leaning",
+    summary:"The NWC guideline for 1 Dec 2026 – 30 Nov 2027 adopts a positive-leaning posture. Lower-wage workers earning up to S$2,800 should see 6.0–8.0% or at least S$135–170 (firm-category dependent). H1 2026 real gross monthly income (mean) rose 2.1% YoY; unit labour cost fell 0.8%.",
+    watch:"Productivity headroom supports sustainable real pay, but firms must calibrate to performance.",
+    numbers:[{figure:"6.0–8.0%", label:"LWW increase"},{figure:"+2.1%", label:"real income"},{figure:"−0.8%", label:"ULC"}],
+    tags:["Pay","Policy"], tier:"T1", verification:"Cross-checked", date:"2026-12-01",
+    source:"MOM NWC Guidelines", link:"https://www.mom.gov.sg/-/media/mom/documents/press-releases/2026/final-2026-2027-nwc-guidelines.pdf", note:""},
+
+  {id:"pulse-sg-03", pillar:"workforce-pulse", region:"SG", module:"sec-pulse-cost",
+    headline:"Real income growth slows on softer hiring",
+    summary:"Advance release shows full-time resident real income rose 1.3% at P20 and 2.2% at P50 in 2026, slowing from 3.6% and 4.1% respectively in 2025, amid softer hiring activity.",
+    watch:"Lower-income workers' real progress is cooling fastest.",
+    numbers:[{figure:"+1.3%", label:"P20"},{figure:"+2.2%", label:"P50 (vs 4.1%)"}],
+    tags:["Pay","Income"], tier:"T2", verification:"Indexed-only", date:"2026-11-27",
+    source:"Xinhua", link:"http://www.chinaview.cn/20261127/e1cba0060f5c4ef495935ecd0e053157/c.html", note:"Advance release, 2026"},
+
+  {id:"pulse-sg-04", pillar:"workforce-pulse", region:"SG", module:"sec-pulse-cost",
+    headline:"Marsh study: pay +4% as hiring outpaces pay",
+    summary:"Marsh's 2026 total remuneration study puts Singapore salaries up 4% this year, with hiring advancing faster than pay growth.",
+    watch:"Demand for talent is running ahead of compensation growth.",
+    numbers:[{figure:"+4%", label:"salaries"}],
+    tags:["Pay","Survey"], tier:"T3", verification:"Indexed-only", date:"2026-12-03",
+    source:"Red Hot SG / Marsh", link:"https://redhot.sg/singapore-s-hiring-momentum-surpasses-its-salary-growth-marsh-746335.html", note:"Survey"},
+
+  {id:"pulse-th-01", pillar:"workforce-pulse", region:"TH", module:"sec-pulse-cost",
+    headline:"Real wages fall as SME credit tightens",
+    summary:"KKP's chief economist reported real wages down 2.3% YoY in Q2 2026; SME lending contracted 4.6% in September against overall credit growth of 4.1%. Informal employment was 63% of the 2024 workforce; household debt sits near 85% of GDP.",
+    watch:"Domestic purchasing power and SME viability are the weak links in TH.",
+    numbers:[{figure:"−2.3%", label:"real wage"},{figure:"−4.6%", label:"SME loans"},{figure:"63%", label:"informal work"}],
+    tags:["Pay","SME"], tier:"T2", verification:"Cross-checked", date:"2026-12-13",
+    source:"Thailand Business News / KKP", link:"https://www.thailand-business-news.com/news/345439-kkp-warns-real-wages-falling-as-sme-credit-tightens", note:""},
+
+  {id:"pulse-my-01", pillar:"workforce-pulse", region:"MY", module:"sec-pulse-cost",
+    headline:"Formal-sector median wage rises to RM3,000",
+    summary:"DOSM figures show the formal-sector median monthly wage rose 4.8% to RM3,000 in June 2026.",
+    watch:"Formal-sector pay in MY continues a moderate climb.",
+    numbers:[{figure:"RM3,000", label:"median wage"},{figure:"+4.8%", label:"YoY"}],
+    tags:["Pay","Wages"], tier:"T1", verification:"Cross-checked", date:"2026-10-27",
+    source:"DOSM Malaysia", link:"https://www.dosm.gov.my/uploads/release-content/file_20261027112628.pdf", note:"Q2 2026 data; release pre-window"},
+
+  {id:"pulse-vn-01", pillar:"workforce-pulse", region:"VN", module:"sec-pulse-cost",
+    headline:"Engineer pay range still junior-heavy",
+    summary:"Glassdoor listings put HCMC software engineer median total pay around ₫17M/month and the Hanoi average around ₫22.5M/month; listings remain skewed to junior and mid levels.",
+    watch:"VN remains a cost-competitive, junior-deep engineering pool.",
+    numbers:[{figure:"₫17M", label:"HCMC median/mo"},{figure:"₫22.5M", label:"Hanoi avg/mo"}],
+    tags:["Pay","Engineering"], tier:"T3", verification:"Indexed-only", date:"2026-12-13",
+    source:"Glassdoor", link:"https://www.glassdoor.com/Salaries/ho-chi-minh-city-software-engineer-salary-SRCH_IL.0,16_IM1746_KO17,34.htm", note:"Platform listings"},
+
+  {id:"pulse-cn-01", pillar:"workforce-pulse", region:"CN", module:"sec-pulse-policy",
+    headline:"State Council issues employment-friendly AI opinion",
+    summary:"The State Council General Office opinion sets out six tracks: strengthen AI job creation, build an employment-friendly upgrade path with an AI job-risk assessment mechanism, develop new AI occupations, and support training and transition for affected workers.",
+    watch:"AI deployment in CN is expected to pair with transition and reskilling expectations.",
+    numbers:[{figure:"6", label:"areas; 18 tasks"}],
+    tags:["Policy","AI Jobs"], tier:"T1", verification:"Cross-checked", date:"2026-11-10",
+    source:"State Council Gazette", link:"https://www.gov.cn/gongbao/2026/issue_13086/202611/content_7085636.html", note:"Issued 16 Oct; gazette 10 Nov"},
+
+  {id:"pulse-vn-02", pillar:"workforce-pulse", region:"VN", module:"sec-pulse-skills",
+    headline:"TMA hires juniors fast, but client policy limits AI in code",
+    summary:"TMA Solutions has brought on more than 70% juniors among engineers hired this year and screens for AI fluency, yet several of its largest clients bar AI use in writing code.",
+    watch:"Skills upgrade meets client-side AI governance constraints in VN delivery.",
+    numbers:[{figure:">70%", label:"junior hires"}],
+    tags:["Skills","AI Policy"], tier:"T2", verification:"Indexed-only", date:"2026-12-10",
+    source:"Creationsforu", link:"https://creationsforu.com/a-vietnamese-outsourcer-is-hiring-for-ai-skills-its-biggest-clients-wont-let-it-use/", note:""},
+
+  {id:"pulse-cn-02", pillar:"workforce-pulse", region:"CN", module:"sec-pulse-skills",
+    headline:"AI screening and interviews enter autumn recruitment",
+    summary:"AI screening and interviews entered China's 2026 autumn recruitment cycle, while HR retains professional matching; usage is concentrated in first-stage screening.",
+    watch:"Recruiting AI is becoming standard at the top of the funnel in CN.",
+    tags:["Skills","Recruiting"], tier:"T2", verification:"Indexed-only", date:"2026-11-24",
+    source:"Sina Finance", link:"https://finance.sina.com.cn/jjxw/2026-11-24/doc-inizwwns8698361.shtml", note:"Pre-window event, retained as context"},
+
+  /* ---- Landscape: Clients ---- */
+  {id:"land-clients-g-01", pillar:"enterprise-benchmark", subsection:"clients", region:"GLOBAL", sector:"High Tech",
+    headline:"Google rolls out Gemini agent with \"minis\"",
+    summary:"Google launched its business Gemini agent globally including Japan, first previewed in October, alongside AI coworker \"minis\" for enterprise use.",
+    lesson:"Platform giants are productising agents as reusable workplace roles; expect client RFPs to reference agent-based work design.",
+    initiative:["ai-tech"], action:"learn",
+    tags:["AI","Platform"], tier:"T2", verification:"Indexed-only", date:"2026-12-10",
+    source:"ITmedia", link:"https://www.itmedia.co.jp/news/article/2612/10/2000003888/", note:"Client: Google"},
+
+  {id:"land-clients-g-02", pillar:"enterprise-benchmark", subsection:"clients", region:"GLOBAL", sector:"Consumer Goods & Retail",
+    headline:"McDonald's expands Archy voice-ordering tests",
+    summary:"McDonald's is expanding Archy/ArchIQ voice-ordering tests across additional US and Australia drive-thrus; CEO expects Archy in a majority of US restaurants by end-2027, with further international pilots through 2027 under the NEXT strategy.",
+    lesson:"Frontline CX automation is scaling in quick-service; clients will ask for phased, role-based rollout cases.",
+    initiative:["ai-tech","ops-delivery"], action:"learn",
+    tags:["CX","Automation"], tier:"T2", verification:"Indexed-only", date:"2026-11-05",
+    source:"CIO Dive", link:"https://www.ciodive.com/news/mcdonalds-expands-drive-thru-voice-archy-tests/873856/", note:"Client: McDonald's; pre-window event"},
+
+  {id:"land-clients-g-03", pillar:"enterprise-benchmark", subsection:"clients", region:"GLOBAL", sector:"Consumer Goods & Retail",
+    headline:"Unilever scales AI marketing across four pillars",
+    summary:"Unilever runs AI marketing across four core pillars; smart digital bidding now operates in 25 markets, on track for more than US$71M in 2026 media efficiencies, with content-cost reduction claimed at 90%.",
+    lesson:"CPG clients measure AI in media efficiency and content output, not headcount savings alone.",
+    initiative:["ai-tech","commercial"], action:"learn",
+    tags:["Marketing","Efficiency"], tier:"T2", verification:"Indexed-only", date:"2026-11-23",
+    source:"Consumer Goods Technology", link:"https://consumergoods.com/unilever-scales-ai-marketing-across-4-core-pillars-cut-content-costs-90", note:"Client: Unilever; 90% cost claim is vendor/marketing; pre-window event"},
+
+  /* ---- Landscape: Competitors ---- */
+  {id:"land-comp-g-01", pillar:"enterprise-benchmark", subsection:"competitors", region:"GLOBAL", layer:"Consulting + IT", pool:"core",
+    headline:"IBM and AWS open APAC AI excellence centre",
+    summary:"IBM Consulting and AWS launched an APAC Center of Excellence to scale AI and modernize core systems, backed by 6,000+ IBM agents and assets deployable on AWS plus 40+ accelerators; initial focus is financial services, public sector, automotive, energy and utilities.",
+    lesson:"Peer bundles a cloud partner with a reusable agent library to land enterprise AI programmes.",
+    initiative:["ai-tech","commercial"], action:"attack, learn",
+    tags:["AI","Cloud CoE"], tier:"T1", verification:"Cross-checked", date:"2026-12-03",
+    source:"AWS Press Center", link:"https://press.aboutamazon.com/aws/2026/12/ibm-and-aws-launch-apac-center-of-excellence-to-help-enterprises-scale-ai-and-modernize-core-systems", note:"Competitor: IBM Consulting"},
+
+  {id:"land-comp-g-02", pillar:"enterprise-benchmark", subsection:"competitors", region:"GLOBAL", layer:"IT Services", pool:"core",
+    headline:"Infosys signs AI-led collaboration with TITAN Group",
+    summary:"Infosys entered a long-term collaboration with building materials group TITAN to build a future-ready technology core, supporting manufacturing, supply chain, customer-facing and enterprise functions with AI-led digital transformation.",
+    lesson:"Large manufacturing clients are outsourcing AI-led core modernisation end to end.",
+    initiative:["ai-tech","ops-delivery"], action:"attack",
+    tags:["IT","Manufacturing"], tier:"T1", verification:"Cross-checked", date:"2026-12-08",
+    source:"Infosys Newsroom", link:"https://www.infosys.com/newsroom/press-releases/2026/collaboration-drive-ai-led-digital-transformation.html", note:"Competitor: Infosys"},
+
+  {id:"land-comp-g-03", pillar:"enterprise-benchmark", subsection:"competitors", region:"GLOBAL", layer:"Direct Operations", pool:"core",
+    headline:"Concentrix partners with Formula E",
+    summary:"Concentrix became the ABB FIA Formula E Championship's Official Intelligent Experience Partner under a multi-year deal, with naming rights to the Concentrix EMOTION CLUB premium hospitality experience.",
+    lesson:"Peer is raising brand exposure in premium, experience-led CX segments.",
+    initiative:["commercial"], action:"defend",
+    tags:["Brand","CX"], tier:"T1", verification:"Cross-checked", date:"2026-12-07",
+    source:"Concentrix IR", link:"https://ir.concentrix.com/news/news-details/2026/Concentrix-and-Formula-E-Join-Forces-to-Redefine-Intelligent--Tech-Powered-Experiences/default.aspx", note:"Competitor: Concentrix"},
+
+  {id:"land-comp-g-04", pillar:"enterprise-benchmark", subsection:"competitors", region:"GLOBAL", layer:"IT Services", pool:"standard",
+    headline:"Wipro to take on 3,000 BP staff in finance-ops deal",
+    summary:"Wipro agreed to manage BP's core finance operations in a deal reported at over US$500M (~Rs 4,700 crore); around 3,000 BP staff across India, Hungary and Malaysia will transfer, effective 2027 subject to conditions, with AI and automation deployed; brokerage estimates ~US$75M annual revenue over 6–7 years. PwC oversees financial controls.",
+    lesson:"GCC-to-provider transfers package people, process and AI together; watch transfer terms and client retention.",
+    initiative:["ops-delivery","people-org","commercial"], action:"attack, learn",
+    numbers:[{figure:"3,000", label:"staff transfer"},{figure:">$500M", label:"reported deal"}],
+    tags:["BPO","Staff Transfer"], tier:"T2", verification:"Cross-checked", date:"2026-11-28",
+    source:"Trak.in", link:"https://trak.in/stories/wipro-will-hire-3000-bp-employees-as-part-of-rs-4700-crore-deal/", note:"Competitor: Wipro; revenue figure is brokerage estimate"},
+
+  {id:"land-comp-vn-01", pillar:"enterprise-benchmark", subsection:"competitors", region:"VN", layer:"IT Services", pool:"core",
+    headline:"FPT scales Japanese-language IT hiring in VN",
+    summary:"FPT Software lists 1,000+ Japanese-language IT roles based in Vietnam, with income up to US$3,000, positioning around Japan-market AI skills.",
+    lesson:"VN peers are building JP-language delivery capacity to capture Japan demand.",
+    initiative:["people-org","ops-delivery"], action:"learn",
+    numbers:[{figure:"1,000+", label:"JP-language roles"}],
+    tags:["Delivery","Language"], tier:"T3", verification:"Indexed-only", date:"2026-11-26",
+    source:"FPT Software Career", link:"https://career.fpt-software.com/co-hoi-viec-lam-tieng-nhat/", note:"Competitor: FPT; vendor career site"},
+
+  /* ---- Startup ---- */
+  {id:"start-cn-01", pillar:"startup-spotlight", region:"CN", org:"3Chat.ai", stage:"funded", type:"venture", domain:"CX",
+    headline:"Pre-Series A for customer-operations model Trio",
+    summary:"The company behind 3Chat.ai closed a Pre-Series A around RMB 10M, backed by MiraclePlus and strategic investors; customers include XPeng, ByteDance and Estée Lauder, with the customer-operations model Trio opening to partners.",
+    funding:"Pre-Series A, ~RMB 10M",
+    watch_out:"Claimed customer roster and model maturity not independently verified.",
+    tags:["CX","Agent"], tier:"T3", verification:"Indexed-only", date:"2026-12-08",
+    source:"3Chat.ai", link:"https://www.3chat.ai/blog/3chat-pre-series-a-funding-trio", note:""},
+
+  {id:"start-jp-01", pillar:"startup-spotlight", region:"JP", org:"Dgloss", stage:"funded", type:"venture", domain:"Sales & Marketing",
+    headline:"¥300M Series A for AI cold-calling",
+    summary:"Tokyo-based Dgloss raised ¥300M (~US$1.86M) Series A led by Nissay Capital, with Gazelle Capital, D-Sign and Z Venture Capital; AI Telemarketing automates outbound calls and receptionist routing.",
+    funding:"Series A, ¥300M (~US$1.86M)",
+    watch_out:"Built on a 2009 sales-outsourcing base; AI telemarketing adoption and compliance to watch.",
+    tags:["Sales","Voice AI"], tier:"T3", verification:"Cross-checked", date:"2026-12-10",
+    source:"Dealroom", link:"https://dealroom.co/news/180631-japan-s-dgloss-raises-1-86m-series-a-for-ai-cold-calling-tool/", note:"Second source: The SaaS News"},
+
+  {id:"start-g-01", pillar:"startup-spotlight", region:"GLOBAL", org:"Donna", stage:"funded", type:"venture", domain:"Sales & Marketing",
+    headline:"$12M Series A for AI sales colleague",
+    summary:"Donna, an \"AI colleague\" for sales teams with face-to-face customer contact, raised US$12M Series A to expand internationally in Europe and North America and develop its technology.",
+    funding:"Series A, US$12M",
+    watch_out:"Focused on EU/NA; APAC traction not stated.",
+    tags:["Sales","AI Colleague"], tier:"T3", verification:"Indexed-only", date:"2026-12-11",
+    source:"CX Network", link:"https://www.cxnetwork.com/cx-experience/news/every-cx-start-up-funding-deal-you-need-to-know-december-11", note:""},
+
+  {id:"start-sg-01", pillar:"startup-spotlight", region:"SG", org:"Minds by Animoca Brands", stage:"funded", type:"venture", domain:"CX & Technology",
+    headline:"$5M seed to expand AI agents across Asian messaging",
+    summary:"Minds raised a US$5M seed to expand its personal AI agent platform across Asian messaging services, backed by Kingsway Capital, Liberty City Ventures, Dream, Animoca Ventures and angels.",
+    funding:"Seed, US$5M",
+    watch_out:"Consumer-agent positioning; enterprise viability unproven.",
+    tags:["Messaging","Agent"], tier:"T3", verification:"Indexed-only", date:"2026-12-11",
+    source:"CFOtech Asia", link:"https://cfotech.asia/story/minds-raises-usd-5-million-to-expand-ai-agents-in-asia", note:""}
+];
+
+/* ===================== Helpers ===================== */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const esc = (s)=>String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const TIER_RANK = {T1:1, T2:2, T3:3};
+const REGION_RANK = {CN:1, JP:2, MY:3, TH:4, VN:5, SG:6, GLOBAL:7};
+const itemById = Object.fromEntries(ITEMS.map(i=>[i.id, i]));
+function sortItems(list){
+  return [...list].sort((a,b)=>{
+    const t = TIER_RANK[a.tier]-TIER_RANK[b.tier]; if(t) return t;
+    const r = REGION_RANK[a.region]-REGION_RANK[b.region]; if(r) return r;
+    return a.id.localeCompare(b.id);
+  });
+}
+function showPanel(panelsEl, tabsEl, key){
+  if(!panelsEl) return;
+  $$(".sub-panel", panelsEl).forEach(p=>p.classList.toggle("show", p.dataset.panel===key));
+  if(tabsEl) $$(".subtab-btn", tabsEl).forEach(b=>b.classList.toggle("active", b.dataset.panel===key));
+}
+function briefRefItem(x){ return itemById[x.ref || (x.refs && x.refs[0])]; }
+function sortBrief(list){
+  return list.map((x,i)=>({x,i})).sort((a,b)=>{
+    const ia = briefRefItem(a.x), ib = briefRefItem(b.x);
+    const ta = ia?TIER_RANK[ia.tier]:99, tb = ib?TIER_RANK[ib.tier]:99;
+    if(ta!==tb) return ta-tb;
+    const ra = ia?REGION_RANK[ia.region]:99, rb = ib?REGION_RANK[ib.region]:99;
+    if(ra!==rb) return ra-rb;
+    return a.i-b.i;
+  }).map(o=>o.x);
+}
+function initTabs(tabsEl, panelsEl){
+  const tabs = $$(".subtab-btn", tabsEl);
+  tabs.forEach(btn=>btn.addEventListener("click",()=>showPanel(panelsEl, tabsEl, btn.dataset.panel)));
+}
+
+function regionBadge(r){
+  const cls = r==="GLOBAL" ? "badge region global" : "badge region";
+  const dot = REGION_DOT[r] || REGION_DOT.GLOBAL;
+  return `<span class="${cls}" style="--region-dot:${dot}"><span class="dot"></span>${REGION_LABEL[r]||r}</span>`;
+}
+function tierBadge(t){ return `<span class="badge tier${t.slice(1)}">${esc(t)}</span>`; }
+function verifBadge(v){ return `<span class="badge ${v==="Cross-checked"?"verif-ck":"verif-idx"}">${v==="Cross-checked"?"Cross-checked":"Indexed only"}</span>`; }
+function tagBadges(tags){ return (tags||[]).map(t=>`<span class="badge tag">${esc(t)}</span>`).join(" "); }
+function sourceLine(it){
+  return `<div class="source-link"><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.source)}</a><span class="date">${esc(it.date)}</span>${tierBadge(it.tier)}${verifBadge(it.verification)}</div>`;
+}
+function miniNums(nums){
+  if(!nums||!nums.length) return "";
+  return `<div class="mini-nums">${nums.map(n=>`<div class="mini-num"><div class="fig">${esc(n.figure)}</div><div class="lab">${esc(n.label)}</div></div>`).join("")}</div>`;
+}
+
+/* ===================== Render: Brief ===================== */
+function renderBrief(){
+  $("#eb-verdict").textContent = VERDICT;
+
+  $("#eb-takeaways").innerHTML = TAKEAWAYS.map((t,i)=>`
+    <article class="takeaway">
+      <div class="tk-head"><span class="tk-theme">${esc(t.theme)}</span></div>
+      <h3>${esc(t.headline)}</h3>
+      <div class="tk-row"><span class="row-label">What Happened</span><p>${esc(t.what)}</p></div>
+      <div class="tk-row"><span class="row-label">Why It Matters</span><p>${esc(t.analysis)}</p></div>
+      <div class="tk-forus"><span class="row-label">Implications for Genpact</span><p>${esc(t.forus)}</p></div>
+      <div class="tk-foot"><span class="horizon">${esc(t.horizon)}</span><span>Refs: ${t.refs.map(r=>`<a href="#${r}">${esc(r)}</a>`).join(", ")}</span></div>
+    </article>`).join("");
+
+  $("#eb-numbers").innerHTML = sortBrief(NUMBERS).map(n=>{
+    const it = itemById[n.ref];
+    return `
+    <div class="num-card">
+      <div class="eyebrow">${regionBadge(n.region)}${it?tierBadge(it.tier):""}</div>
+      <div class="fig">${esc(n.figure)}<span class="trend ${n.trend}">${n.trend==="up"?"▲":n.trend==="down"?"▼":"—"}</span></div>
+      <div class="lab">${esc(n.label)}</div>
+      <div class="basis">${esc(n.basis)}</div>
+      ${it?`<div class="source-link"><a href="#${esc(it.id)}">${esc(it.source)}</a><span class="date">${esc(it.date)}</span></div>`:""}
+    </div>`;
+  }).join("");
+
+  $("#eb-signals").innerHTML = sortBrief(SIGNALS).map(s=>`
+    <div class="signal-row">
+      <div class="signal-text">${esc(s.line)}</div>
+      <div class="signal-foot"><span class="badge tag">${esc(s.tag)}</span>${(s.refs||[s.ref]).map(r=>`<a href="#${r}">${esc(r)}</a>`).join(", ")}</div>
+    </div>`).join("");
+}
+
+/* ===================== Render: Watch ===================== */
+function watchCard(it){
+  return `<article class="insight-card" id="${it.id}">
+    <div class="card-header">
+      <div class="badges">${regionBadge(it.region)}${tagBadges(it.tags)}</div>
+      <div class="badges">${tierBadge(it.tier)}${verifBadge(it.verification)}</div>
+    </div>
+    <div class="card-body">
+      <h3>${esc(it.headline)}</h3>
+      <p>${esc(it.summary)}</p>
+      ${miniNums(it.numbers)}
+      <div class="so-what">${esc(it.signal)}</div>
+      ${sourceLine(it)}
+    </div>
+  </article>`;
+}
+function renderWatch(){
+  const cats = WATCH_CATS.filter(c=>ITEMS.some(i=>i.pillar==="market-watch" && i.category===c.id));
+  $("#watch-tabs").innerHTML = cats.map((c,idx)=>`<button class="subtab-btn ${idx===0?"active":""}" data-panel="${c.id}">${c.label}</button>`).join("");
+  $("#watch-groups").innerHTML = cats.map((c,idx)=>{
+    const items = sortItems(ITEMS.filter(i=>i.pillar==="market-watch" && i.category===c.id));
+    return `<div class="sub-panel ${idx===0?"show":""}" data-panel="${c.id}">
+      <div class="group-title">${c.label}<span>${c.sub}</span></div>
+      <div class="card-grid">${items.map(watchCard).join("")}</div>
+    </div>`;
+  }).join("");
+  initTabs($("#watch-tabs"), $("#watch-groups"));
+}
+
+/* ===================== Render: Pulse ===================== */
+function pulseCard(it){
+  return `<article class="insight-card" id="${it.id}">
+    <div class="card-header">
+      <div class="badges">${regionBadge(it.region)}${tagBadges(it.tags)}</div>
+      <div class="badges">${tierBadge(it.tier)}${verifBadge(it.verification)}</div>
+    </div>
+    <div class="card-body">
+      <h3>${esc(it.headline)}</h3>
+      <p>${esc(it.summary)}</p>
+      ${miniNums(it.numbers)}
+      <div class="watch">${esc(it.watch)}</div>
+      ${sourceLine(it)}
+    </div>
+  </article>`;
+}
+function renderPulse(){
+  const stripDef = [
+    {id:"pulse-cn-03", n:2},
+    {id:"pulse-jp-04"},
+    {id:"pulse-vn-03"},
+    {id:"pulse-sg-01"},
+    {id:"pulse-my-01"},
+    {id:"pulse-th-01"},
+    {id:"pulse-sg-02"},
+    {id:"pulse-vn-02"}
+  ];
+  const strip = sortItems(ITEMS.filter(i=>stripDef.some(d=>d.id===i.id)));
+  $("#pulse-strip").innerHTML = strip.map(it=>{
+    const d = stripDef.find(x=>x.id===it.id);
+    const n = (it.numbers||[])[(d&&d.n)||0];
+    return `<div class="num-card">
+      <div class="eyebrow">${regionBadge(it.region)}${tierBadge(it.tier)}</div>
+      <div class="fig">${esc(n?n.figure:"—")}</div>
+      <div class="lab">${esc(it.headline)}</div>
+      <div class="source-link"><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.source)}</a></div>
+    </div>`;
+  }).join("");
+
+  const mods = PULSE_MODS.filter(m=>ITEMS.some(i=>i.pillar==="workforce-pulse" && i.module===m.id));
+  $("#pulse-tabs").innerHTML = mods.map((m,idx)=>`<button class="subtab-btn ${idx===0?"active":""}" data-panel="${m.id}">${m.label}</button>`).join("");
+  $("#pulse-groups").innerHTML = mods.map((m,idx)=>{
+    const items = sortItems(ITEMS.filter(i=>i.pillar==="workforce-pulse" && i.module===m.id));
+    return `<div class="sub-panel ${idx===0?"show":""}" data-panel="${m.id}">
+      <div class="group-title">${m.label}<span>${m.sub}</span></div>
+      <div class="card-grid">${items.map(pulseCard).join("")}</div>
+    </div>`;
+  }).join("");
+  initTabs($("#pulse-tabs"), $("#pulse-groups"));
+}
+
+/* ===================== Render: Landscape ===================== */
+let landSub = "clients";
+function landRow(it){
+  const meta = it.subsection==="clients"
+    ? `<span class="badge tag">${esc(it.sector)}</span>`
+    : `<span class="badge tag">${esc(it.layer)}</span>${it.pool==="core"?'<span class="badge pool">Core ★</span>':""}`;
+  const init = (it.initiative||[]).map(x=>`<span class="badge tag">${esc(INIT_LABEL[x]||x)}</span>`).join(" ");
+  const actionLabel = (it.action||"").split(",").map(a=>ACTION_LABEL[a.trim()]||a.trim()).join(", ");
+  const action = actionLabel?`<span class="badge tag">${esc(actionLabel)}</span>`:"";
+  return `<div class="bench-row" id="${it.id}">
+    <div class="bench-org">${esc(it.headline)}<span class="org-region">${regionBadge(it.region)} ${meta}</span></div>
+    <div class="bench-main">
+      <div class="bench-line"><span class="line-label">Summary</span>${esc(it.summary)}</div>
+      ${miniNums(it.numbers)}
+      <div class="lesson"><span class="line-label">Takeaway</span>${esc(it.lesson)}</div>
+      <div class="bench-foot">${init}${action}${tagBadges(it.tags)}</div>
+      <div class="bench-foot"><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.source)}</a><span>${esc(it.date)}</span>${tierBadge(it.tier)}${verifBadge(it.verification)}</div>
+    </div>
+  </div>`;
+}
+function renderLandscape(){
+  const pool = sortItems(ITEMS.filter(i=>i.pillar==="enterprise-benchmark" && i.subsection===landSub));
+  $("#land-groups").innerHTML = `<div class="bench-ledger">${pool.map(landRow).join("")}</div>`;
+}
+function initLandscapeTabs(){
+  $$("#land-subtabs .subtab-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      $$("#land-subtabs .subtab-btn").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      landSub = btn.dataset.sub;
+      renderLandscape();
+    });
+  });
+}
+
+/* ===================== Render: Startup ===================== */
+function startupCard(it){
+  return `<article class="insight-card" id="${it.id}">
+    <div class="card-header">
+      <div class="badges">${regionBadge(it.region)}<span class="badge tag">${esc(TYPE_LABEL[it.type]||it.type)}</span><span class="badge tag">${esc(it.domain)}</span></div>
+      <div class="badges">${tierBadge(it.tier)}${verifBadge(it.verification)}</div>
+    </div>
+    <div class="card-body">
+      <h3>${esc(it.org)}</h3>
+      <p>${esc(it.summary)}</p>
+      ${it.funding?`<div class="mini-nums"><div class="mini-num"><div class="fig" style="font-size:15px">${esc(it.funding)}</div></div></div>`:""}
+      <div class="watch"><strong>Watch-out:</strong> ${esc(it.watch_out)}</div>
+      ${sourceLine(it)}
+    </div>
+  </article>`;
+}
+function renderStartup(){
+  $("#startup-grid").innerHTML = sortItems(ITEMS.filter(i=>i.pillar==="startup-spotlight")).map(startupCard).join("");
+}
+
+/* ===================== Render: Credibility ===================== */
+function renderCredibility(){
+  const items = sortItems(ITEMS);
+  const total = items.length;
+  const count = (f)=>items.filter(f).length;
+  const t1=count(i=>i.tier==="T1"), t2=count(i=>i.tier==="T2"), t3=count(i=>i.tier==="T3");
+  const cc=count(i=>i.verification==="Cross-checked"), idx=count(i=>i.verification==="Indexed-only");
+  const dom = new Set(items.map(i=>{try{return new URL(i.link).hostname.replace(/^www\./,"");}catch(x){return i.source;}}));
+  const distinct = dom.size;
+  const shared = total - distinct;
+  const pct = (n)=>Math.round(n/total*100);
+  const row = (label,n,color)=>`
+    <div class="g-row">
+      <span class="g-label">${label}</span>
+      <div class="g-track"><i style="width:${pct(n)}%;background:${color}"></i></div>
+      <span class="g-num">${n}</span>
+      <span class="g-pct">${pct(n)}%</span>
+    </div>`;
+  $("#review-stats").innerHTML = `
+    <div class="stat-overview">
+      <div class="ov-card"><strong>${total}</strong><span>Total published items</span><small>Every item below links to its original source.</small></div>
+      <div class="ov-card"><strong>${distinct}</strong><span>Distinct sources</span><small>${shared} item${shared===1?"":"s"} share a source domain with another item.</small></div>
+    </div>
+    <div class="stat-groups">
+      <div class="stat-group">
+        <h4>By source tier · of ${total}</h4>
+        ${row("T1 · Primary",t1,"var(--sunset-orange)")}
+        ${row("T2 · Analysis",t2,"#C98A5E")}
+        ${row("T3 · Claim",t3,"var(--dark-gray)")}
+      </div>
+      <div class="stat-group">
+        <h4>By verification · of ${total}</h4>
+        ${row("Cross-checked",cc,"var(--sunset-orange)")}
+        ${row("Indexed only",idx,"var(--dark-gray)")}
+      </div>
+    </div>`;
+
+  const pillarLabel = { "exec-brief":"The Brief","market-watch":"Market Watch","workforce-pulse":"Regional Workforce Pulse","enterprise-benchmark":"Landscape","startup-spotlight":"Startup","review-dash":"Credibility" };
+  $("#review-table-body").innerHTML = items.map(it=>`
+    <tr>
+      <td>${esc(it.id)}</td>
+      <td>${pillarLabel[it.pillar]||it.pillar}</td>
+      <td><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:${REGION_DOT[it.region]||REGION_DOT.GLOBAL};display:inline-block"></span>${REGION_LABEL[it.region]||it.region}</span></td>
+      <td>${esc(it.headline)}</td>
+      <td>${tierBadge(it.tier)}</td>
+      <td>${verifBadge(it.verification)}</td>
+      <td>${esc(it.date)}</td>
+      <td><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.source)}</a></td>
+      <td>${esc(it.note||"")}</td>
+    </tr>`).join("");
+}
+
+/* ===================== Nav / routing ===================== */
+function switchView(view){
+  $$(".view-panel").forEach(p=>p.classList.remove("show"));
+  const el = document.getElementById(view);
+  if(el) el.classList.add("show");
+  $$("#nav-tabs .tab-btn").forEach(b=>b.classList.toggle("active", b.dataset.view===view));
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(location.hash) history.replaceState(null,"","#"+view);
+}
+function initNav(){
+  $$("#nav-tabs .tab-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>switchView(btn.dataset.view));
+  });
+  document.body.addEventListener("click",(e)=>{
+    const anchor = e.target.closest('a[href^="#"]');
+    if(anchor){
+      const hash = anchor.getAttribute("href").slice(1);
+      const ref = itemById[hash];
+      if(ref){
+        e.preventDefault();
+        if(ref.pillar && document.getElementById(ref.pillar)) switchView(ref.pillar);
+        if(ref.pillar==="market-watch") showPanel($("#watch-groups"), $("#watch-tabs"), ref.category);
+        else if(ref.pillar==="workforce-pulse") showPanel($("#pulse-groups"), $("#pulse-tabs"), ref.module);
+        else if(ref.pillar==="enterprise-benchmark"){
+          landSub = ref.subsection;
+          $$("#land-subtabs .subtab-btn").forEach(b=>b.classList.toggle("active", b.dataset.sub===ref.subsection));
+          renderLandscape();
+        }
+        setTimeout(()=>{
+          const target = document.getElementById(hash);
+          if(target){
+            const y = target.getBoundingClientRect().top + window.scrollY - 80;
+            window.scrollTo({top:y, behavior:"smooth"});
+          }
+        }, 60);
+        return;
+      }
+    }
+    const a = e.target.closest("a[data-target]");
+    if(a){
+      e.preventDefault();
+      const t = document.getElementById(a.dataset.target);
+      if(t){
+        const y = t.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({top:y, behavior:"smooth"});
+      }
+    }
+  });
+  const legend = $("#legend-toggle"), pop = $("#legend-pop");
+  legend.addEventListener("click",()=>{
+    const open = pop.classList.toggle("open");
+    legend.setAttribute("aria-expanded", open?"true":"false");
+  });
+}
+
+/* ===================== Boot ===================== */
+renderBrief();
+renderWatch();
+renderPulse();
+renderLandscape();
+initLandscapeTabs();
+renderStartup();
+renderCredibility();
+initNav();
+</script>
+</body>
+</html>
